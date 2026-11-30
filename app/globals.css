@@ -99,7 +99,9 @@
 }
 
 @utility glass {
-  @apply bg-[#12121280]/50 rounded-md bg-clip-padding backdrop-filter backdrop-blur-xl border-b border-border-dark;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 @utility card-shadow {
@@ -157,13 +159,28 @@
     .logo {
       @apply flex flex-row items-center gap-2;
 
-      p {
-        @apply text-xl font-bold italic max-sm:hidden;
+      span {
+        @apply text-xl font-bold tracking-tight;
       }
     }
 
-    ul {
-      @apply flex flex-row items-center gap-6;
+    .nav-links {
+      @apply m-0 flex list-none flex-row items-center gap-2 p-0 sm:gap-4;
+    }
+
+    .nav-link {
+      @apply rounded-full px-3 py-2 text-sm font-medium text-light-100 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
+    }
+
+    .nav-cta {
+      @apply inline-flex items-center rounded-full border border-primary/25 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
+    }
+
+    @media (max-width: 639px) {
+      .logo span,
+      .nav-links li:first-child {
+        display: none;
+      }
     }
   }
 

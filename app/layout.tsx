@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk, Martian_Mono, Geist } from "next/font/google";
 import LightRays from "@/components/LightRays";
+import Navbar from "@/components/Navbar";
 
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -36,22 +37,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body>
-        <div className="absolute inset-0 right-0 top-0 z-[-1] min-h-screen ">
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
           <LightRays
-            className="fixed inset-0 z-0"
-            style={{ position: "fixed", inset: 0, zIndex: -1 }}
-            raysOrigin="top-center-offset"
-            raysColor="#5dfeca"
-            raysSpeed={0.5}
-            lightSpread={0.9}
-            rayLength={1.4}
-            glow={0.2}
+            rayLength={1}
+            glow={0.05}
             haze={0.25}
             followMouse={true}
             mouseInfluence={0.02}
             rayDensity={2}
             tilt={0}
-            raySharpness={0.3}
+            raySharpness={0.1}
             noiseAmount={0}
             distortion={0.01}
             pulsating={false}
@@ -59,6 +54,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             lightMode={false}
           />
         </div>
+
+        <Navbar />
 
         <main className="relative z-10 flex min-h-screen flex-col">
           {children}
