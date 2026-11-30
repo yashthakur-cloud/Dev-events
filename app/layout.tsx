@@ -37,11 +37,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body>
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
-          <LightRays
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-20">
+          <LightRays 
             rayLength={1}
-            glow={0.05}
+            glow={0.08}
             haze={0.25}
+            raysColor="#5dfeca"
             followMouse={true}
             mouseInfluence={0.02}
             rayDensity={2}

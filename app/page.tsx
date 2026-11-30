@@ -1,4 +1,7 @@
+import EventCard from "@/components/EventCard"
+import { upcomingDevEvents } from "@/lib/devEvents";
 import Explorebtn from "@/components/Explorebtn"
+
 
 const page = () => {
   return (
@@ -9,7 +12,12 @@ const page = () => {
       <div id="events" className=" space-y-7 mt-20">
         <h3>Upcoming Events</h3>
         <ul className="events">
-          {[1, 2, 3, 4, 5].map((event) => (<li key={event}>Event {event}</li>))}</ul>
+          {upcomingDevEvents.map((event) => (
+            <li key={event.slug}>
+              <EventCard {...event} />
+            </li>
+          ))}
+        </ul>
 
       </div>
     </section>
